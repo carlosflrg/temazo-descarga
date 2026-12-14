@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Temazo · el juego de las rolas</title>
+<meta name="description" content="Temazo es un juego de fiesta: suena una canción, adivinas canción, artista y año, y la acomodas en tu línea del tiempo. Descárgalo gratis para Mac.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13205a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--n1:#13205a;--n2:#2a1a6b;--n3:#4a1f7d;--soft:rgba(255,255,255,.74);--line:rgba(255,255,255,.2);--card:rgba(255,255,255,.07);--green:#3cf08a;--cyan:#2fd8ff;--pink:#ff4fc8;--gold:#ffd84a;--pill:#f4f6ff;--pillsh:#a9b2d8;--dark:#10163a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--n1)}
+body{margin:0;background:linear-gradient(180deg,var(--n1),var(--n2) 50%,var(--n3));color:#fff;font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.grad{background:linear-gradient(90deg,var(--green),var(--cyan) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:0 40px;border-radius:999px;background:var(--green);color:var(--dark);font:900 21px/1 Nunito;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 0 #1f9a55;transition:transform .08s,box-shadow .08s}
+.pill:active{transform:translateY(5px);box-shadow:0 1px 0 #1f9a55}
+.pill svg{width:26px;height:26px}
+.ghost{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);color:var(--soft);font:800 15px Nunito;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+/* hero */
+.hero{min-height:min(100svh,880px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:40px;padding-block:max(40px,env(safe-area-inset-top)) 40px}
+.hero h1{font-size:clamp(72px,11vw,140px);line-height:.92}
+.tag{font:700 clamp(22px,2.6vw,30px)/1.25 Fredoka;margin:18px 0 0;max-width:20ch}
+.lead{color:var(--soft);font-size:18px;margin:14px 0 30px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
+.meta{color:var(--soft);font-size:14px;font-weight:800}
+.art{position:relative;display:grid;place-items:center}
+.art svg.mascot{width:min(100%,420px);height:auto;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+/* línea de discos */
+.discs{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,2vw,22px);padding:10px 0 70px;flex-wrap:wrap}
+.disc{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(78px,10vw,110px)}
+.disc i{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;font:700 clamp(15px,1.8vw,20px) Fredoka;font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28);
+  background:radial-gradient(circle,var(--c) 0 33%,#10163a 33.6% 35%,transparent 35.6%),repeating-radial-gradient(circle,#15153a 0 2px,#23235c 2px 4px);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.4)}
+.disc.q i{background:none;border:3px dashed var(--pink);color:var(--pink);font-size:clamp(28px,3vw,40px);box-shadow:0 0 0 6px rgba(255,79,200,.15)}
+.disc small{font-size:13px;color:var(--soft);text-align:center;line-height:1.2}
+/* secciones */
+section{padding:70px 0}
+h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:26px 24px}
+.step b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--pill);color:var(--dark);font:700 26px Fredoka;margin-bottom:16px;box-shadow:0 5px 0 var(--pillsh)}
+.step h3{font-size:26px;margin-bottom:8px}
+.step p{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.22);border:1.5px solid var(--line);font-weight:800}
+.chips span em{font-style:normal;color:var(--gold)}
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:28px}
+.box ol{margin:0;padding-left:1.3em;display:grid;gap:12px}
+.box li::marker{color:var(--cyan);font-weight:900}
+.box p{margin:0 0 14px;color:var(--soft)}
+.box h3{font-size:24px;margin-bottom:14px}
+.final{text-align:center;padding:90px 0 60px}
+.final h2{margin-bottom:24px}
+footer{border-top:1.5px solid var(--line);padding:28px 0 max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px;text-align:center}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:auto;padding-top:40px}
+  .hero .art{order:-1}.art svg.mascot{width:min(70vw,300px)}
+  .tag,.lead{margin-inline:auto}.cta{justify-content:center}
+  .steps,.install{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.pill{font-size:17px;padding:0 24px;min-height:64px;white-space:nowrap}.pill svg{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <h1 class="grad">Temazo</h1>
+    <p class="tag">Suena una rola. ¿Quién canta, cómo se llama y de qué año es?</p>
+    <p class="lead">El juego de fiesta para adivinar canciones y acomodarlas en tu línea del tiempo. Se juega en la tele o la compu, y cada quien puede usar su teléfono como control.</p>
+    <div class="cta">
+      <a class="pill" id="dl" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+        Descargar para Mac</a>
+      <a class="ghost" href="#como">¿Cómo se juega?</a>
+    </div>
+    <p class="meta" style="margin-top:16px">Gratis · macOS · Se necesita internet para la música</p>
+  </div>
+  <div class="art">
+<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cf08a"/><stop offset=".5" stop-color="#2fd8ff"/><stop offset="1" stop-color="#ff4fc8"/></linearGradient></defs>
+        <path d="M38 92a62 62 0 0 1 124 0" fill="none" stroke="#f4f6ff" stroke-width="10" stroke-linecap="round"/>
+        <rect x="22" y="84" width="30" height="48" rx="14" fill="#ff4fc8"/><rect x="148" y="84" width="30" height="48" rx="14" fill="#ff4fc8"/>
+        <circle cx="100" cy="112" r="64" fill="#1a1a46" stroke="#f4f6ff" stroke-width="6"/>
+        <circle cx="100" cy="112" r="52" fill="none" stroke="#2b2b66" stroke-width="3"/><circle cx="100" cy="112" r="40" fill="none" stroke="#2b2b66" stroke-width="3"/>
+        <circle cx="100" cy="112" r="31" fill="url(#lg)"/><ellipse cx="88" cy="110" rx="10.5" ry="15" fill="#fff" stroke="#10163a" stroke-width="2"/><ellipse cx="112" cy="110" rx="10.5" ry="15" fill="#fff" stroke="#10163a" stroke-width="2"/><ellipse cx="83.6" cy="112.5" rx="5.2" ry="7" fill="#10163a"/><ellipse cx="107.6" cy="112.5" rx="5.2" ry="7" fill="#10163a"/><circle cx="82" cy="109.5" r="1.7" fill="#fff"/><circle cx="106" cy="109.5" r="1.7" fill="#fff"/>
+        <path d="M156 40l6-14 6 14-6 4zM34 44l4-9 4 9-4 3z" fill="#3cf08a"/>
+        <circle cx="170" cy="62" r="4" fill="#2fd8ff"/><circle cx="26" cy="64" r="3" fill="#ff4fc8"/>
+      </svg>
+  </div>
+</header>
+
+<div class="wrap discs" aria-hidden="true">
+  <div class="disc"><i style="--c:#ff4a6b">1978</i><small>Disco</small></div>
+  <div class="disc"><i style="--c:#ff4fc8">1986</i><small>Rock en español</small></div>
+  <div class="disc"><i style="--c:#a78bff">1994</i><small>Pop</small></div>
+  <div class="disc q"><i>?</i><small>¿Dónde va?</small></div>
+  <div class="disc"><i style="--c:#2fd8ff">2005</i><small>Reggaetón</small></div>
+  <div class="disc"><i style="--c:#3cf08a">2017</i><small>Regional</small></div>
+</div>
+
+<section id="como" class="wrap">
+  <h2>¿Cómo se juega?</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Escucha</h3><p>Suena una canción desde el 0:45. Tienes unos segundos para reconocerla.</p></div>
+    <div class="step"><b>2</b><h3>Adivina</h3><p>Escribe canción, artista y año. Si le atinas a todo, ganas 3 fichas.</p></div>
+    <div class="step"><b>3</b><h3>Acomódala</h3><p>Ponla en tu línea del tiempo, antes o después de tus discos. El primero en llenar su línea gana.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Hecho para la fiesta</h2>
+  <div class="chips">
+    <span><em>+1,000</em> canciones</span>
+    <span>Pop, rock, hip hop y latino</span>
+    <span>Regional mexicano</span>
+    <span>3 niveles: fácil, medio y difícil</span>
+    <span>Juega con tu teléfono por QR</span>
+    <span>Selfie de cada jugador</span>
+    <span>Muerte súbita en empates</span>
+    <span>No repite canciones</span>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Instálalo en 1 minuto</h2>
+  <div class="install">
+    <div class="box">
+      <h3>En tu Mac</h3>
+      <ol>
+        <li>Descarga <b>Temazo.dmg</b> y ábrelo.</li>
+        <li>Arrastra <b>Temazo</b> a la carpeta <b>Aplicaciones</b>.</li>
+        <li>Ábrelo desde Aplicaciones o Launchpad. El juego se abre solo en tu navegador.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>La primera vez</h3>
+      <p>Como Temazo no viene de la App Store, macOS te va a pedir confirmación:</p>
+      <ol>
+        <li>Ve a <b>Ajustes del Sistema → Privacidad y seguridad</b>.</li>
+        <li>Baja hasta el final y dale <b>"Abrir de todos modos"</b>.</li>
+        <li>Si te pide instalar las herramientas de Apple, dale <b>Instalar</b> y vuelve a abrir Temazo.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap final">
+  <h2>¿Listos para el temazo?</h2>
+  <a class="pill" id="dl2" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+    Descargar para Mac</a>
+</section>
+
+<footer class="wrap">Temazo · Un juego de fiesta para adivinar canciones · La música se reproduce desde YouTube</footer>
+
+<script>
+{
+  // Link de descarga: el DMG más reciente de la página de releases en GitHub
+  const DOWNLOAD = 'https://github.com/carlosflrg/temazo-descarga/releases/latest/download/Temazo.dmg';
+  for (const id of ['dl','dl2']) document.getElementById(id).href = DOWNLOAD;
+}
+</script>
+</body>
+</html>
