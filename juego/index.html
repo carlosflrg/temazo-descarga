@@ -838,7 +838,7 @@ const remotePlayers=()=>API.st.players||[];
 /* ---------- compu: publica el turno y obedece al control ---------- */
 // Para ahorrar peticiones, el reloj y el aro del disco no se mandan cada segundo:
 // se manda su valor y su velocidad (tr, cr) y el teléfono los avanza solo.
-// Solo se publica cuando cambia algo más, o cada 10 s para corregir.
+// Solo se publica cuando cambia algo más, o cada 10 s mientras corren (para corregir).
 let lastSent='', lastSentAt=0;
 function remoteSync(){
   if(cfg.mode!=='remote'||!API.online||isJoin||!S.players.length) return;
@@ -857,7 +857,7 @@ function remoteSync(){
       total:cfg.turn, tokens:p.tokens, cost:replayCost(), ad:!!S.inAd, adOk:S.phase==='guess'&&S.timerOn&&S.adSkips>0,
       res:S.phase==='result'?S.lastResult:null};
     const sig=JSON.stringify(game), now=Date.now();
-    if(sig===lastSent && now-lastSentAt<10000) return;
+    if(sig===lastSent && (!(game.tr||game.cr) || now-lastSentAt<10000)) return;
     lastSent=sig; lastSentAt=now;
     game.left=Math.round(Math.max(0,S.timeLeft)*10)/10;
     game.clip=Math.round(Math.min(1,S.listened/lim)*1000)/1000;
@@ -990,7 +990,9 @@ function phoneLive(g){   // actualiza reloj, aro, play y fichas sin rehacer la p
   const bar=$('rbar'); if(!bar) return;
   // solo se reinicia cuando la pantalla manda valores nuevos (otros avisos traen los mismos)
   const sig=[g.key,g.left,g.clip,g.tr,g.cr].join('|');
-  if(!pClock||pClock.sig!==sig) pClock={g,sig,t:performance.now()}; else pClock.g=g;
+  // edad del dato: cuánto pasó entre que la pantalla lo mandó y que llegó aquí (servidores sin gt/now: 0)
+  const age=API.st.now&&API.st.gt?Math.max(0,Math.min(15000,API.st.now-API.st.gt)):0;
+  if(!pClock||pClock.sig!==sig) pClock={g,sig,t:performance.now()-age}; else pClock.g=g;
   phoneTick();
   document.querySelector('#rdisc .vinyl').classList.toggle('spin',!!g.playing);
   $('rplay').textContent=g.playing?'❚❚ Pausa':'▶ Play';
