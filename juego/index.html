@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Temazo</title>
+<title>Temazo Party</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#13205a">
@@ -375,7 +375,7 @@ button.turntable:active .vinyl{transform:scale(.94)}
         <path d="M156 40l6-14 6 14-6 4zM34 44l4-9 4 9-4 3z" fill="#3cf08a"/>
         <circle cx="170" cy="62" r="4" fill="#2fd8ff"/><circle cx="26" cy="64" r="3" fill="#ff4fc8"/>
       </svg>
-      <h1 class="grad">Temazo</h1>
+      <h1 class="grad">Temazo Party</h1>
     </div>
     <div class="tapgo">Toca para empezar</div>
   </div>
@@ -936,7 +936,7 @@ const UP='autocomplete="off" autocorrect="off" autocapitalize="characters" spell
 
 function joinForm(el,me){
   let photo=me&&me.photo||'';
-  el.innerHTML=`<h2 class="grad">¡Únete a Temazo!</h2>
+  el.innerHTML=`<h2 class="grad">¡Únete a Temazo Party!</h2>
     <div class="shot"><label for="jf" id="jprev">${face({photo,name:'?'},150)}</label>
     <input type="file" id="jf" accept="image/*" capture="user" hidden><label for="jf" class="ghost">${photo?'Otra foto':'Tomar selfie'}</label></div>
     <div class="field"><label for="jn">Tu nombre</label><input id="jn" maxlength="16" ${UP} value="${esc(me&&me.name||'')}" placeholder="¿Cómo te llamas?"></div>
