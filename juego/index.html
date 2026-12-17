@@ -836,7 +836,10 @@ const API={online:false,base:'',st:{players:[],game:{phase:'lobby'},answer:null,
 const remotePlayers=()=>API.st.players||[];
 
 /* ---------- compu: publica el turno y obedece al control ---------- */
-let lastSent='';
+// Para ahorrar peticiones, el reloj y el aro del disco no se mandan cada segundo:
+// se manda su valor y su velocidad (tr, cr) y el teléfono los avanza solo.
+// Solo se publica cuando cambia algo más, o cada 10 s para corregir.
+let lastSent='', lastSentAt=0;
 function remoteSync(){
   if(cfg.mode!=='remote'||!API.online||isJoin||!S.players.length) return;
   let game;
@@ -844,12 +847,21 @@ function remoteSync(){
   else {
     const p=cur(), nx=S.phase==='result'?peekNext():null;
     const lim=S.limit||cfg.clip;
+    const live=S.phase==='guess'&&$('play')&&!$('play').hidden&&$('pausedBox').hidden&&!S.inAd;
     game={phase:S.phase,key:S.key,pid:p.id,name:p.name,c:p.c,sd:!!S.sd,
       tl:p.timeline.map(c=>({year:c.year,title:c.title,artist:c.artist})),
       next:(nx!==null&&nx>=0)?S.players[nx].id:null,
-      playing:!!playing, clip:Math.round(Math.min(1,S.listened/lim)*50)/50, timer:!!cfg.turn,
-      left:Math.ceil(Math.max(0,S.timeLeft)), total:cfg.turn, tokens:p.tokens, cost:replayCost(), ad:!!S.inAd, adOk:S.phase==='guess'&&S.timerOn&&S.adSkips>0,
+      playing:!!playing, timer:!!cfg.turn,
+      tr:!!(live&&S.timerOn&&cfg.turn),                                  // ¿corre el reloj?
+      cr:live&&playing&&S.listened<lim?Math.round(1e4/lim)/1e4:0,        // aro del disco por segundo
+      total:cfg.turn, tokens:p.tokens, cost:replayCost(), ad:!!S.inAd, adOk:S.phase==='guess'&&S.timerOn&&S.adSkips>0,
       res:S.phase==='result'?S.lastResult:null};
+    const sig=JSON.stringify(game), now=Date.now();
+    if(sig===lastSent && now-lastSentAt<10000) return;
+    lastSent=sig; lastSentAt=now;
+    game.left=Math.round(Math.max(0,S.timeLeft)*10)/10;
+    game.clip=Math.round(Math.min(1,S.listened/lim)*1000)/1000;
+    return API.send({op:'host',game});
   }
   const j=JSON.stringify(game); if(j===lastSent) return; lastSent=j;
   API.send({op:'host',game});
@@ -962,12 +974,24 @@ function phoneTimeline(tl){
     const s=el.querySelector('.slot.sel'); s&&s.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); });
 }
 
+// El reloj y el aro avanzan aquí con la velocidad que manda la pantalla (tr, cr)
+let pClock=null;
+function phoneTick(){
+  const c=pClock, bar=$('rbar'); if(!c||!bar) return;
+  const dt=(performance.now()-c.t)/1000, g=c.g;
+  const left=Math.max(0,(g.left||0)-(g.tr?dt:0)), clip=Math.min(1,(g.clip||0)+(g.cr||0)*dt), sec=Math.ceil(left);
+  bar.parentElement.hidden=!g.timer;
+  bar.style.width=(g.total?left/g.total*100:0)+'%'; $('rsec').textContent=g.timer?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'';
+  bar.parentElement.classList.toggle('late',g.timer&&sec<=10);
+  $('rring').style.strokeDashoffset=(clip*100); document.querySelector('#rdisc .ring').classList.toggle('done',clip>=1);
+}
+setInterval(phoneTick,250);
 function phoneLive(g){   // actualiza reloj, aro, play y fichas sin rehacer la pantalla
   const bar=$('rbar'); if(!bar) return;
-  bar.parentElement.hidden=!g.timer;
-  bar.style.width=(g.total?g.left/g.total*100:0)+'%'; $('rsec').textContent=g.timer?`${Math.floor(g.left/60)}:${String(g.left%60).padStart(2,'0')}`:'';
-  bar.parentElement.classList.toggle('late',g.timer&&g.left<=10);
-  $('rring').style.strokeDashoffset=(g.clip*100); document.querySelector('#rdisc .ring').classList.toggle('done',g.clip>=1);
+  // solo se reinicia cuando la pantalla manda valores nuevos (otros avisos traen los mismos)
+  const sig=[g.key,g.left,g.clip,g.tr,g.cr].join('|');
+  if(!pClock||pClock.sig!==sig) pClock={g,sig,t:performance.now()}; else pClock.g=g;
+  phoneTick();
   document.querySelector('#rdisc .vinyl').classList.toggle('spin',!!g.playing);
   $('rplay').textContent=g.playing?'❚❚ Pausa':'▶ Play';
   $('rrpb').innerHTML=g.cost?`${IC.replay}1${IC.coin}`:IC.replay;
