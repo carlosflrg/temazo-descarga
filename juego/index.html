@@ -504,7 +504,7 @@ const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT; function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2600); }
 function show(id){ document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id); }
-const isJoin=location.pathname.replace(/\/+$/,'')==='/join'||location.hash==='#join';
+const isJoin=/\/join$/.test(location.pathname.replace(/\/+$/,''))||location.hash==='#join';   // /join (serve.py) o /jugar/join (en línea)
 const face=(p,sz=44)=>`<span class="face" style="--c:${p&&p.c||'#2fd8ff'};--s:${sz}px">${p&&p.photo&&/^data:image\//.test(p.photo)?`<img src="${esc(p.photo)}" alt="">`:esc(((p&&p.name)||'?')[0].toUpperCase())}</span>`;
 
 function norm(s){
@@ -930,7 +930,7 @@ const getJSON=async u=>{ try{ const r=await fetch(u,{cache:'no-store'}); return 
       if(!ok(code)){ const L='ABCDEFGHJKLMNPQRSTUVWXYZ'; code=Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>L[n%L.length]).join(''); sessionStorage.setItem('temazo_sala',code); }
     }
     if(ok(code)){
-      API.base='/sala/'+code; API.joinUrl=`${location.origin}/join?sala=${code}`; API.online=true; API.connect();
+      API.base='/sala/'+code; API.joinUrl=new URL(`join?sala=${code}`,location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'')).href; API.online=true; API.connect();
       const h=$('qrHint'); if(h) h.textContent='Apunten la cámara del teléfono al código.';
       return;
     }
