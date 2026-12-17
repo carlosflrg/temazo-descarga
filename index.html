@@ -49,6 +49,17 @@ h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:clamp(28px,3.5vw,44px)}
 .chips{display:flex;flex-wrap:wrap;gap:12px}
 .chips span{padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.22);border:1.5px solid var(--line);font-weight:800}
 .chips span em{font-style:normal;color:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rule{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
+.rule span{font-size:26px;line-height:1.2}
+.rule p{margin:0;color:var(--soft)}.rule b{color:#fff}
+.sub{font-size:28px;margin:44px 0 18px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lvl{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 22px}
+.lvl h4{font:700 24px Fredoka;margin:0 0 10px}
+.lvl:nth-child(1) h4{color:var(--green)}.lvl:nth-child(2) h4{color:var(--gold)}.lvl:nth-child(3) h4{color:var(--pink)}
+.lvl ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--soft)}
 .install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .box{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:28px}
 .box ol{margin:0;padding-left:1.3em;display:grid;gap:12px}
@@ -63,7 +74,7 @@ section.final{padding-block:clamp(56px,7vw,90px) clamp(50px,6vw,80px)}
   .hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:auto;padding-top:40px}
   .hero .art{order:-1}.art svg.mascot{width:min(70vw,300px)}
   .tag,.lead{margin-inline:auto}.cta{justify-content:center}
-  .steps,.install{grid-template-columns:minmax(0,1fr)}
+  .steps,.install,.two,.rules,.levels{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:480px){.pill{font-size:17px;padding:0 24px;min-height:64px;white-space:nowrap}.pill svg{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -81,6 +92,7 @@ section.final{padding-block:clamp(56px,7vw,90px) clamp(50px,6vw,80px)}
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
         Jugar online</a>
       <a class="ghost" href="#como">¿Cómo se juega?</a>
+      <a class="ghost" href="#reglas">Reglas</a>
     </div>
     <p class="meta" style="margin-top:16px">Gratis · En tu navegador, sin instalar nada</p>
   </div>
@@ -110,9 +122,44 @@ section.final{padding-block:clamp(56px,7vw,90px) clamp(50px,6vw,80px)}
 <section id="como" class="wrap">
   <h2>¿Cómo se juega?</h2>
   <div class="steps">
-    <div class="step"><b>1</b><h3>Escucha</h3><p>Suena una canción.</p></div>
-    <div class="step"><b>2</b><h3>Adivina</h3><p>Canción, artista y año.</p></div>
-    <div class="step"><b>3</b><h3>Acomoda</h3><p>Ponla en tu línea del tiempo. Gana quien la llene primero.</p></div>
+    <div class="step"><b>1</b><h3>Escucha</h3><p>En tu turno suena una canción. Dale Play cuando estés listo.</p></div>
+    <div class="step"><b>2</b><h3>Acomoda</h3><p>Ponla en tu línea del tiempo: antes o después de las que ya tienes, según su año.</p></div>
+    <div class="step"><b>3</b><h3>Adivina</h3><p>Escribe canción, artista y año para ganar fichas. Si la acomodaste bien, se queda en tu línea.</p></div>
+  </div>
+</section>
+
+<section id="preparar" class="wrap">
+  <h2>Antes de empezar</h2>
+  <div class="two">
+    <div class="box"><h3>Necesitas</h3>
+      <ol>
+        <li>Una compu, tele o iPad con bocinas: ahí suena la música.</li>
+        <li>Abrir <b>temazo.party</b> en esa pantalla.</li>
+        <li>De 1 a 8 jugadores.</li>
+      </ol></div>
+    <div class="box"><h3>Dos formas de jugar</h3>
+      <ol>
+        <li><b>En esta pantalla:</b> se van pasando la compu o el iPad y escriben ahí.</li>
+        <li><b>Con teléfonos:</b> cada quien escanea el QR, pone su nombre y se toma una selfie. Su teléfono es el control: Play, saltar y su respuesta.</li>
+      </ol></div>
+  </div>
+</section>
+
+<section id="reglas" class="wrap">
+  <h2>Reglas</h2>
+  <div class="rules">
+    <div class="rule"><span>🏆</span><p><b>Gana quien llene primero su línea</b> (5, 8, 10 o 12 canciones, lo eligen al empezar). Cuando alguien llega, se termina la ronda para que todos tengan los mismos turnos.</p></div>
+    <div class="rule"><span>🎯</span><p><b>Lugar:</b> si la canción va en el lugar correcto de tu línea, te la quedas. Si no, se pierde.</p></div>
+    <div class="rule"><span>🪙</span><p><b>Fichas:</b> canción + artista correctos = 1 ficha. Año exacto = 1 ficha. Todo bien (lugar, canción, artista y año) = 3 fichas.</p></div>
+    <div class="rule"><span>⏭️</span><p><b>Usa tus fichas</b> para saltar una canción difícil (1 ficha) o para volver a oírla tocando el disco.</p></div>
+    <div class="rule"><span>⏱️</span><p><b>Ojo con el reloj:</b> si se acaba el tiempo, se califica lo que alcanzaste a poner. Con teléfonos, si no enviaste, no cuenta.</p></div>
+    <div class="rule"><span>🤝</span><p><b>Empate:</b> muerte súbita (siguen jugando los empatados) o gana quien tenga más fichas, como lo elijan.</p></div>
+  </div>
+  <h3 class="sub">Niveles</h3>
+  <div class="levels">
+    <div class="lvl"><h4>Fácil</h4><ul><li>Puros éxitos</li><li>2 fichas para empezar</li><li>1 min por turno</li><li>La canción suena 30 s</li><li>Repetir es gratis</li></ul></div>
+    <div class="lvl"><h4>Medio</h4><ul><li>Canciones menos obvias</li><li>1 ficha para empezar</li><li>45 s por turno</li><li>La canción suena 20 s</li><li>La primera repetición es gratis</li></ul></div>
+    <div class="lvl"><h4>Difícil</h4><ul><li>Todo el mazo</li><li>Sin fichas al empezar</li><li>30 s por turno</li><li>La canción suena 15 s</li><li>Cada repetición cuesta 1 ficha</li></ul></div>
   </div>
 </section>
 
