@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Temazo · el juego de las rolas</title>
-<meta name="description" content="Temazo: el juego de fiesta para adivinar canciones. Gratis para Mac.">
+<title>Temazo Party · el juego de las rolas</title>
+<meta name="description" content="Temazo Party: el juego de fiesta para adivinar canciones. Gratis, en tu navegador.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#13205a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,6 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:0 40px;border-radius:999px;background:var(--green);color:var(--dark);font:900 21px/1 Nunito;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 0 #1f9a55;transition:transform .08s,box-shadow .08s}
 .pill:active{transform:translateY(5px);box-shadow:0 1px 0 #1f9a55}
 .pill svg{width:26px;height:26px}
-.pill.alt{background:var(--cyan);box-shadow:0 6px 0 #1a8fb0}.pill.alt:active{box-shadow:0 1px 0 #1a8fb0}
 .ghost{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);color:var(--soft);font:800 15px Nunito;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
 /* hero */
 .hero{min-height:min(100svh,880px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:40px;padding-block:max(40px,env(safe-area-inset-top)) 40px}
@@ -59,7 +58,7 @@ h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:clamp(28px,3.5vw,44px)}
 .final{text-align:center}
 section.final{padding-block:clamp(56px,7vw,90px) clamp(50px,6vw,80px)}
 .final h2{margin-bottom:32px}
-.final{display:flex;flex-direction:column;align-items:center}.final .pill+.pill{margin-top:16px}
+.final{display:flex;flex-direction:column;align-items:center}
 @media (max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:auto;padding-top:40px}
   .hero .art{order:-1}.art svg.mascot{width:min(70vw,300px)}
@@ -74,19 +73,16 @@ section.final{padding-block:clamp(56px,7vw,90px) clamp(50px,6vw,80px)}
 
 <header class="wrap hero">
   <div>
-    <h1 class="grad">Temazo</h1>
+    <h1 class="grad">Temazo Party</h1>
     <p class="tag">Escucha. Adivina. Acomoda.</p>
     <p class="lead">El juego de fiesta para adivinar canciones.</p>
     <div class="cta">
-      <a class="pill" id="dl" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
-        Descargar para Mac</a>
-      <a class="pill alt" href="https://temazo.carlosflrg.workers.dev/">
+      <a class="pill" href="https://temazo.party/">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
         Jugar online</a>
       <a class="ghost" href="#como">¿Cómo se juega?</a>
     </div>
-    <p class="meta" style="margin-top:16px">Gratis · App para Mac o directo en tu navegador</p>
+    <p class="meta" style="margin-top:16px">Gratis · En tu navegador, sin instalar nada</p>
   </div>
   <div class="art">
 <svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
@@ -130,33 +126,14 @@ section.final{padding-block:clamp(56px,7vw,90px) clamp(50px,6vw,80px)}
   </div>
 </section>
 
-<section class="wrap">
-  <h2>Instálalo</h2>
-  <div class="box">
-    <ol>
-      <li>Abre <b>Temazo.dmg</b> y arrastra Temazo a <b>Aplicaciones</b>.</li>
-      <li>La primera vez: <b>Ajustes → Privacidad y seguridad → Abrir de todos modos</b>.</li>
-    </ol>
-  </div>
-</section>
 
 <section class="wrap final">
   <h2>¿Listos?</h2>
-  <a class="pill" id="dl2" href="#">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
-    Descargar para Mac</a>
-  <a class="pill alt" href="https://temazo.carlosflrg.workers.dev/">
+  <a class="pill" href="https://temazo.party/">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
     Jugar online</a>
 </section>
 
 
-<script>
-{
-  // Link de descarga: el DMG más reciente de la página de releases en GitHub
-  const DOWNLOAD = 'https://github.com/carlosflrg/temazo-descarga/releases/latest/download/Temazo.dmg';
-  for (const id of ['dl','dl2']) document.getElementById(id).href = DOWNLOAD;
-}
-</script>
 </body>
 </html>
