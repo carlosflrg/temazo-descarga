@@ -357,6 +357,19 @@ button.turntable:active .vinyl{transform:scale(.94)}
 .rc .err{min-height:0}.rc .err:empty{display:none}
 .rc .pill.big{min-height:58px;font-size:20px;box-shadow:0 5px 0 var(--pillsh)}
 .adbtn.hot{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent);animation:blink 1.2s ease-in-out infinite}
+.tvtip{display:none;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:18px;padding:12px 10px 12px 14px;margin-bottom:6px}
+.tvtip span{font-size:24px;line-height:1.2}.tvtip p{margin:0;flex:1;font-size:15px;color:var(--soft)}.tvtip b{color:#fff}
+.tvtip .x{background:none;border:0;color:var(--soft);font-size:24px;line-height:1;padding:0 4px;cursor:pointer}
+@media (max-width:640px){.tvtip{display:flex}.tvtip.off{display:none}}
+/* teléfono como pantalla principal: la partida hace scroll en vez de recortarse */
+@media (max-width:640px){
+  #play>*{flex-shrink:0}
+  #play .arena{flex:none;grid-template-rows:auto auto}
+  #play .board,#play .board>*{overflow:visible;flex-shrink:0;min-height:auto}
+  #guessBox .bfoot{padding-block:16px}
+  .rightcol{flex-wrap:wrap;justify-content:center}
+  .rightcol .adbtn{order:10;flex-basis:100%;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -386,6 +399,7 @@ button.turntable:active .vinyl{transform:scale(.94)}
   <div class="top"><button class="ghost" data-go="splash">‹ Atrás</button><span class="step"><i class="on"></i><i></i><i></i><b>Juego</b></span></div>
   <div class="mid">
     <h2 class="ttl">Elige el juego</h2>
+    <div class="tvtip" id="tvTip"><span>📺</span><p><b>Se juega mejor en grande.</b> Abre <b>temazo.party</b> en una compu, o comparte la pantalla de tu teléfono a la tele (AirPlay o Chromecast). Y conecta bocinas.</p><button class="x" id="tvTipX" aria-label="Cerrar">×</button></div>
     <div class="secrow"><h3 class="sect">Modo</h3><div class="seg" id="segMode"><button data-v="local" aria-pressed="true">En esta pantalla</button><button data-v="remote" id="modeRemote">Con teléfonos</button></div></div>
     <h3 class="sect">Nivel</h3>
     <div class="mosaic lvls" id="lvls">
@@ -545,6 +559,8 @@ function renderRules(){
 }
 function bindSeg(id,key,num=true){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{
   $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); cfg[key]=num?+b.dataset.v:b.dataset.v; updateInfo(); }); }
+$('tvTipX').onclick=()=>{ $('tvTip').classList.add('off'); localStorage.setItem('temazo_tvtip','1'); };
+if(localStorage.getItem('temazo_tvtip')) $('tvTip').classList.add('off');
 bindSeg('segLang','lang',false); bindSeg('segGoal','goal'); bindSeg('segMode','mode',false); bindSeg('segTie','tie',false);
 $('lvls').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{
   $('lvls').querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed',x===t));
