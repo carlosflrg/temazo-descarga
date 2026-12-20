@@ -357,6 +357,20 @@ button.turntable:active .vinyl{transform:scale(.94)}
 .rc .err{min-height:0}.rc .err:empty{display:none}
 .rc .pill.big{min-height:58px;font-size:20px;box-shadow:0 5px 0 var(--pillsh)}
 .adbtn.hot{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent);animation:blink 1.2s ease-in-out infinite}
+/* ronda sorpresa */
+.bonus{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(10,6,30,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bcard{width:min(680px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:clamp(22px,4vw,40px);border-radius:30px;background:linear-gradient(160deg,#3b1d72,#22104d);border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(255,216,74,.12),0 20px 60px rgba(0,0,0,.5)}
+.bcard h2{margin:0;font-size:clamp(30px,4vw,46px)}.bcard p{margin:0;color:var(--soft);max-width:34em}.bcard p b{color:#fff}
+.btag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--gold);color:var(--dark);font:900 14px Nunito;letter-spacing:.08em;text-transform:uppercase}
+.bdots{display:flex;gap:8px}.bdots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18)}.bdots i.y{background:var(--green)}.bdots i.n{background:var(--red)}.bdots i.on{background:var(--gold)}
+.bbar{width:100%;height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}.bbar i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--gold)}
+.bopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.bopt{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;min-height:76px;padding:12px 16px;border-radius:20px;border:2px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:800 18px/1.2 Nunito;cursor:pointer}
+.bopt small{color:var(--soft);font-weight:700;font-size:14px}
+.bopt.sel{border-color:var(--gold)}.bopt.y{border-color:var(--green);background:color-mix(in srgb,var(--green) 22%,transparent)}.bopt.n{border-color:var(--red);background:color-mix(in srgb,var(--red) 22%,transparent)}
+.bopt:disabled{cursor:default}
+.bprize{display:grid;gap:12px;width:100%}.bprize .pill,.bprize .ghost{width:100%}
+@media (max-width:640px){.bopts{grid-template-columns:minmax(0,1fr)}.bopt{min-height:60px}}
 .tvtip{display:none;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:18px;padding:12px 10px 12px 14px;margin-bottom:6px}
 .tvtip span{font-size:24px;line-height:1.2}.tvtip p{margin:0;flex:1;font-size:15px;color:var(--soft)}.tvtip b{color:#fff}
 .tvtip .x{background:none;border:0;color:var(--soft);font-size:24px;line-height:1;padding:0 4px;cursor:pointer}
@@ -484,6 +498,7 @@ button.turntable:active .vinyl{transform:scale(.94)}
     </div>
   </div>
 
+  <div class="bonus" id="bonusBox" hidden><div class="bcard" id="bonusIn"></div></div>
   <div class="paused" id="pausedBox" hidden><div>
     <h2 class="big grad">Pausa</h2>
     <button class="pill big" id="btnResume">Seguir</button>
@@ -554,7 +569,8 @@ function renderRules(){
     [IC.timer,`<b>${fmtT(L.turn)}</b> por turno`],
     [IC.phones,`Cada canción suena <b>${L.clip} s</b> desde el 0:45`],
     [IC.replay,rp],
-    [IC.target,'Acertar lugar, canción, artista y año da <b>3 fichas</b>']
+    [IC.target,'Acertar lugar, canción, artista y año da <b>3 fichas</b>'],
+    [IC.trophy,'<b>Ronda sorpresa:</b> ya avanzado el juego salen al menos 2, a jugadores que no van ganando. Si adivina 4 canciones seguidas (10 s cada una) gana una tarjeta o le quita una a otro']
   ].map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join('');
 }
 function bindSeg(id,key,num=true){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -623,7 +639,7 @@ $('btnStart').onclick=()=>{
   S.players=roster.map(q=>({...q,tokens:cfg.tokens,timeline:[S.deck.pop()]}));
   S.gid=Date.now().toString(36); S.turnNo=0;
   S.players.forEach(p=>played.add(p.timeline[0].id)); savePlayed();
-  S.turn=Math.random()*S.players.length|0; S.firstTurn=S.turn; S.closing=false; S.sd=null;
+  S.turn=Math.random()*S.players.length|0; S.firstTurn=S.turn; S.closing=false; S.sd=null; S.bonus=null; S.bonusCount=0; S.bonusTurn=null; S.bonusPid=null;
   show('play'); newTurn();
 };
 
@@ -635,7 +651,7 @@ window.onYouTubeIframeAPIReady=()=>{
     events:{
       onReady:()=>{ ytReady=true; yt.setVolume(90); },
       onStateChange:e=>{ playing=e.data===YT.PlayerState.PLAYING; $('vinyl').classList.toggle('spin',playing); $('btnPlay').textContent=playing?'❚❚ Pausa':'▶ Play'; paintTimers(); },
-      onError:()=>{ if(S.phase!=='guess') return; toast('Esa canción no cargó, va otra…'); if(drawSong()) setTimeout(play,400); }
+      onError:()=>{ if(S.phase==='bonus'){ bonusSongFailed(); return; } if(S.phase!=='guess') return; toast('Esa canción no cargó, va otra…'); if(drawSong()) setTimeout(play,400); }
     }});
 };
 if(!isJoin)(()=>{ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
@@ -664,7 +680,7 @@ $('btnDisc').onclick=()=>{
 function drawSong(){ if(!S.deck.length){ endGame(); return false; } S.song=S.deck.pop(); played.add(S.song.id); savePlayed(); S.loaded=null; S.listened=0; S.limit=cfg.clip; S.freeReplays=cfg.replay==='once'?1:0; paintTimers(); return true; }
 
 function newTurn(){
-  S.phase='guess'; S.slot=null; S.timeLeft=cfg.turn; S.timerOn=false;
+  S.phase='guess'; S.slot=null; S.timeLeft=cfg.turn; S.timerOn=false; S.bonus=null; $('bonusBox').hidden=true;
   S.turnNo=(S.turnNo||0)+1; S.key=S.gid+'-'+S.turnNo; S.ans=null; S.lastResult=null; S.adSkips=1; S.inAd=false;
   if(!drawSong()) return;
   if(ytReady) yt.stopVideo();
@@ -781,6 +797,7 @@ function paintTimers(){
 let lastTick=performance.now();
 setInterval(()=>{
   const now=performance.now(), dt=(now-lastTick)/1000; lastTick=now;
+  if(S.phase==='bonus'){ if(!$('play').hidden) bonusTick(dt); return; }
   if($('play').hidden||!$('pausedBox').hidden||S.phase!=='guess') return;
   // anuncio: suena pero el video aún no llega al 0:45 que pedimos
   S.inAd = !!(playing && ytReady && S.song && S.loaded===S.song.id && cfg.startAt>2 && yt.getCurrentTime()<cfg.startAt-1.5);
@@ -809,6 +826,7 @@ function nextTurn(){
     const n=peekNext();
     if(n===null) return finishGame();
     S.turn=n;
+    if(bonusEligible()) return startBonus();
   }
   newTurn(); if(S.phase==='guess') play();
 }
@@ -825,12 +843,137 @@ function startSuddenDeath(ids,again){
   S.turn=S.sd.queue.shift(); newTurn(); if(S.phase==='guess') play();
 }
 
+/* ---------- ronda sorpresa ----------
+   Al menos 2 por partida (a lo más 3), ya avanzado el juego (alguien con 60% de la meta), le
+   puede tocar a un jugador que no va ganando. 4 canciones, 10 s cada una, elegir el título correcto entre 4.
+   Si acierta las 4: gana una tarjeta o le quita una a otro jugador. Luego sigue su turno normal. */
+const BONUS_N=4, BONUS_T=10, BONUS_MIN=2;
+function bonusEligible(){
+  const done=S.bonusCount||0;
+  if(S.sd||S.players.length<2||S.deck.length<BONUS_N+S.players.length*2) return false;
+  if(S.bonusTurn===S.turnNo) return false;                      // nunca dos turnos seguidos
+  const max=Math.max(...S.players.map(p=>p.timeline.length));
+  if(cur().timeline.length>=max && S.players.filter(p=>p.timeline.length===max).length===1) return false;   // no al que va ganando (en empate nadie va ganando)
+  if(max<Math.max(2,Math.ceil(cfg.goal*.6))) return false;      // empiezan ya avanzado el juego
+  if(done<BONUS_MIN && (S.closing || max>=cfg.goal-2)) return true;   // se acaba: asegurar el mínimo
+  if(S.closing||done>=BONUS_MIN+1) return false;                // a lo más 3
+  if(cur().id===S.bonusPid) return Math.random()<.15;           // mejor a otro jugador
+  return Math.random()<(done<BONUS_MIN?.75:.2);
+}
+function bonusKey(){ const b=S.bonus; b.n++; S.key=S.gid+'-'+S.turnNo+'-b'+b.n; S.ans=null; }
+function startBonus(){
+  if(ytReady) yt.stopVideo();
+  const qs=[]; for(let i=0;i<BONUS_N;i++){ const s=S.deck.pop(); played.add(s.id); qs.push(s); } savePlayed();
+  S.bonusCount=(S.bonusCount||0)+1; S.bonusTurn=S.turnNo+1; S.bonusPid=cur().id; S.phase='bonus';
+  S.bonus={step:'intro',i:0,qs,opts:[],res:[],pick:null,left:BONUS_T,go:false,n:0};
+  bonusKey(); render(); $('bonusBox').hidden=false; paintBonus();
+}
+function bonusOpts(s){
+  const used=new Set([norm(s.title)]), o=[{t:s.title,a:s.artist,ok:true}];
+  for(let k=0;o.length<4&&k<500;k++){ const x=SONGS[Math.random()*SONGS.length|0], n=norm(x[1]); if(!used.has(n)){ used.add(n); o.push({t:x[1],a:x[2],ok:false}); } }
+  return shuffle(o);
+}
+function bonusQ(){
+  const b=S.bonus, s=b.qs[b.i];
+  b.step='q'; b.opts=bonusOpts(s); b.left=BONUS_T; b.go=false; b.pick=null; bonusKey();
+  if(ytReady){ yt.loadVideoById({videoId:s.id,startSeconds:cfg.startAt}); S.loaded=s.id; }
+  paintBonus();
+}
+function bonusSongFailed(){
+  const b=S.bonus; if(!b||b.step!=='q') return;
+  const r=S.deck.pop(); if(!r) return bonusPick(null);
+  played.add(r.id); savePlayed(); b.qs[b.i]=r; bonusQ();
+}
+function bonusTick(dt){
+  const b=S.bonus; if(!b||b.step!=='q') return;
+  const s=b.qs[b.i];
+  const inAd=!!(playing&&ytReady&&S.loaded===s.id&&cfg.startAt>2&&yt.getCurrentTime()<cfg.startAt-1.5);
+  if(!playing||inAd) return;   // el conteo empieza cuando ya suena la canción
+  if(!b.go){ b.go=true; paintBonus(); }
+  b.left-=dt;
+  if(b.left<=0){ b.left=0; return bonusPick(null); }
+  const bar=$('bnBar'); if(bar) bar.style.width=(b.left/BONUS_T*100)+'%';
+}
+function bonusPick(k){
+  const b=S.bonus; if(!b||b.step!=='q') return;
+  if(ytReady) yt.pauseVideo();
+  const ok=k!==null&&!!(b.opts[k]&&b.opts[k].ok);
+  b.pick=k; b.ok=ok; b.res[b.i]=ok; b.step='fb'; bonusKey(); paintBonus();
+  setTimeout(()=>{
+    if(S.bonus!==b) return;
+    if(!ok){ b.step='lose'; bonusKey(); paintBonus(); }
+    else if(++b.i>=BONUS_N){ b.step='win'; bonusKey(); paintBonus(); }
+    else bonusQ();
+  },1700);
+}
+const bonusRivals=()=>S.players.filter(q=>q!==cur()&&q.timeline.length>1);
+function bonusReward(t){
+  const b=S.bonus, p=cur(); if(!b||b.step!=='win') return;
+  if(t==='me'){
+    const s=S.deck.pop(); if(!s) return;
+    played.add(s.id); savePlayed();
+    let i=0; while(i<p.timeline.length&&p.timeline[i].year<=s.year) i++;
+    p.timeline.splice(i,0,s); b.card=s; b.msg=`¡${p.name} gana una tarjeta!`;
+    if(!S.closing&&p.timeline.length>=cfg.goal){ S.closing=true; toast(`¡${p.name} llegó a ${cfg.goal}! Se termina la ronda`); }
+  } else {
+    const v=bonusRivals().find(q=>q.id===t); if(!v) return;
+    const [c]=v.timeline.splice(Math.random()*v.timeline.length|0,1);
+    b.card=c; b.msg=`¡${p.name} le quitó una tarjeta a ${v.name}!`;
+  }
+  b.step='done'; bonusKey(); render(); paintBonus();
+}
+function bonusEnd(){
+  if(!S.bonus) return;
+  if(ytReady) yt.stopVideo();
+  newTurn(); if(S.phase==='guess') play();
+}
+function bonusAnswer(a){   // respuesta del teléfono: slot = opción, title = premio
+  const b=S.bonus;
+  if(b.step==='intro') bonusQ();
+  else if(b.step==='q') bonusPick(Math.max(0,Math.min(3,a.slot|0)));
+  else if(b.step==='win') bonusReward(a.title);
+  else if(b.step==='lose'||b.step==='done') bonusEnd();
+}
+function paintBonus(){
+  const b=S.bonus; if(!b) return;
+  const p=cur(), rem=cfg.mode==='remote', el=$('bonusIn');
+  const dots=`<div class="bdots">${b.qs.map((_,i)=>`<i class="${b.res[i]===true?'y':b.res[i]===false?'n':i===b.i&&(b.step==='q'||b.step==='fb')?'on':''}"></i>`).join('')}</div>`;
+  const tag='<span class="btag">🎁 Ronda sorpresa</span>';
+  const who=`<h2 style="color:${p.c}">${p.photo?face(p,56)+' ':''}${esc(p.name)}</h2>`;
+  const goOn=`<button class="pill go" id="bnNext">Seguir con mi turno →</button>`;
+  if(b.step==='intro'){
+    el.innerHTML=`${tag}${who}<p>Van <b>${BONUS_N} canciones</b>, <b>${BONUS_T} segundos</b> cada una. Elige cuál es.</p>
+      <p>Si le atinas a las ${BONUS_N}: <b>ganas una tarjeta</b> o <b>le quitas una a otro jugador</b>.</p>
+      <button class="pill go" id="bnGo">¡Va!</button>${rem?'<p class="hint">o tócale en tu teléfono</p>':''}`;
+    $('bnGo').onclick=bonusQ;
+  } else if(b.step==='q'||b.step==='fb'){
+    const s=b.qs[b.i];
+    el.innerHTML=`${tag}${dots}<div class="bbar"><i id="bnBar" style="width:${b.left/BONUS_T*100}%"></i></div>
+      <p>${b.step==='fb'?(b.ok?'<b>¡Sí!</b>':`<b>No…</b> era ${esc(s.title)}`):b.go?`Canción ${b.i+1} de ${BONUS_N}: ¿cuál es?`:'Cargando la canción…'}</p>
+      <div class="bopts">${b.opts.map((o,k)=>`<button class="bopt ${b.step==='fb'?(o.ok?'y':k===b.pick?'n':''):''}" data-k="${k}" ${b.step==='fb'?'disabled':''}>${esc(o.t)}<small>${esc(o.a)}</small></button>`).join('')}</div>`;
+    el.querySelectorAll('.bopt').forEach(x=>x.onclick=()=>bonusPick(+x.dataset.k));
+  } else if(b.step==='lose'){
+    const s=b.qs[b.i];
+    el.innerHTML=`${tag}${dots}<h2>¡Casi!</h2><p>${b.pick===null?'Se acabó el tiempo. ':''}Era <b>${esc(s.title)}</b> — ${esc(s.artist)}. Llevabas ${b.i} de ${BONUS_N}.</p>${goOn}`;
+  } else if(b.step==='win'){
+    const r=bonusRivals();
+    el.innerHTML=`${tag}${dots}<h2 class="grad">¡${BONUS_N} de ${BONUS_N}!</h2><p>Elige tu premio${rem?' (aquí o en tu teléfono)':''}:</p>
+      <div class="bprize"><button class="pill go" data-t="me">${IC.card} +1 tarjeta para mí</button>
+      ${r.map(q=>`<button class="ghost" data-t="${esc(q.id)}">Quitarle 1 a ${esc(q.name)} (${q.timeline.length})</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>bonusReward(x.dataset.t));
+  } else if(b.step==='done'){
+    el.innerHTML=`${tag}<h2 class="grad">${esc(b.msg)}</h2>${b.card?`<p><b>${esc(b.card.title)}</b> — ${esc(b.card.artist)} (${b.card.year})</p>`:''}${goOn}`;
+  }
+  const n=$('bnNext'); if(n) n.onclick=bonusEnd;
+  remoteSync();
+}
+
 $('btnPause').onclick=()=>{ if(ytReady) yt.pauseVideo(); $('pausedBox').hidden=false; paintTimers(); };
 $('btnResume').onclick=()=>{ $('pausedBox').hidden=true; };
 $('btnQuit').onclick=()=>{ $('pausedBox').hidden=true; if(S.phase==='guess'&&ytReady) yt.stopVideo(); finishGame(); };
 
 function endGame(w){
-  if(ytReady) yt.stopVideo();
+  if(ytReady) yt.stopVideo(); S.bonus=null; $('bonusBox').hidden=true;
   if(!w) w=[...S.players].sort((a,b)=>b.timeline.length-a.timeline.length||b.tokens-a.tokens)[0];
   $('winName').textContent=w.name;
   $('winFace').innerHTML=w.photo?face(w,150):'';
@@ -860,6 +1003,15 @@ function remoteSync(){
   if(cfg.mode!=='remote'||!API.online||isJoin||!S.players.length) return;
   let game;
   if(S.phase==='over') game={phase:'over',winner:S.winner,wpid:S.winnerId,key:S.key};
+  else if(S.phase==='bonus'&&S.bonus){
+    const b=S.bonus, p=cur(), q=b.qs[b.i];
+    game={phase:'guess',key:S.key,pid:p.id,name:p.name,c:p.c,
+      bonus:{step:b.step,i:b.i,n:BONUS_N,t:BONUS_T,go:b.go,res:b.res,
+        opts:(b.step==='q'||b.step==='fb')?b.opts.map(o=>({t:o.t,a:o.a})):null,
+        pick:b.pick, right:b.step==='fb'?b.opts.findIndex(o=>o.ok):null,
+        song:(b.step==='fb'||b.step==='lose')&&q?{t:q.title,a:q.artist}:null,
+        msg:b.msg||'', rivals:b.step==='win'?bonusRivals().map(r=>({id:r.id,name:r.name,n:r.timeline.length})):null}};
+  }
   else {
     const p=cur(), nx=S.phase==='result'?peekNext():null;
     const lim=S.limit||cfg.clip;
@@ -903,6 +1055,7 @@ function onRemote(){
   }
   // respuesta del teléfono en turno
   const a=API.st.answer;
+  if(a && S.phase==='bonus' && S.bonus && a.key===S.key && a.pid===cur().id && !S.ans){ S.ans=a; bonusAnswer(a); return; }
   if(a && S.phase==='guess' && a.key===S.key && !S.ans){
     S.ans=a;
     S.slot=Math.max(0,Math.min(cur().timeline.length,a.slot|0));
@@ -1020,7 +1173,7 @@ function phoneLive(g){   // actualiza reloj, aro, play y fichas sin rehacer la p
 function renderPhone(){
   const el=$('pbody'), st=API.st, g=st.game||{phase:'lobby'}, me=(st.players||[]).find(p=>p.id===myId);
   const mine=g.pid===myId, iAmNext=g.next===myId;
-  const key=[!!me,editing,g.phase,g.key,mine,iAmNext,!!g.res,g.sd,sentKey===g.key,me&&me.name,me&&me.photo&&me.photo.length].join('|');
+  const key=[!!me,editing,g.phase,g.key,mine,iAmNext,!!g.res,g.sd,sentKey===g.key,me&&me.name,me&&me.photo&&me.photo.length,g.bonus?g.bonus.step+(g.bonus.go?1:0):''].join('|');
   if(key===pKey){ if(g.phase==='guess'&&mine) phoneLive(g); return; }
   pKey=key;
   if(!me||editing) return joinForm(el,me);
@@ -1033,6 +1186,7 @@ function renderPhone(){
     return;
   }
   if(g.phase==='over'){ el.innerHTML=`${top}<h2 class="grad">${g.wpid===myId?'¡Ganaste!':'¡Fin del juego!'}</h2><p class="hint">Ganó <b>${esc(g.winner||'')}</b>. Mira la pantalla.</p>`; return; }
+  if(g.bonus) return phoneBonus(el,g,mine,top,pl);
   if(g.phase==='guess' && mine){
     if(sentKey===g.key){ el.innerHTML=`${top}<h2>¡Enviado!</h2><p class="hint">Mira la pantalla para ver si le atinaste.</p>`; return; }
     pSlot=null;
@@ -1070,6 +1224,41 @@ function renderPhone(){
     el.innerHTML=`${top}<p class="hint">Turno de</p>${pl?face(pl,72):''}<h2 style="color:${g.c||'#fff'}">${esc(g.name||'')}</h2>${g.sd?'<span class="sdtag">Muerte súbita</span>':''}<p class="hint">Mira la pantalla y prepárate para tu turno.</p>`;
   }
   const b=$('pnext'); if(b) b.onclick=()=>{ b.disabled=true; cmd('next'); };
+}
+
+function phoneBonus(el,g,mine,top,pl){
+  const b=g.bonus, tag='<span class="btag">🎁 Ronda sorpresa</span>';
+  const send=(slot,title='')=>API.send({op:'answer',id:myId,key:g.key,slot,title,artist:'',year:''});
+  const dots=`<div class="bdots">${Array.from({length:b.n},(_,i)=>`<i class="${b.res[i]===true?'y':b.res[i]===false?'n':i===b.i&&(b.step==='q'||b.step==='fb')?'on':''}"></i>`).join('')}</div>`;
+  if(!mine){
+    el.innerHTML=`${top}${tag}${pl?face(pl,72):''}<h2 style="color:${g.c||'#fff'}">${esc(g.name||'')}</h2>${b.step==='done'?`<p class="hint">${esc(b.msg)}</p>`:`<p class="hint">Mira la pantalla: si le atina a ${b.n} canciones, gana una tarjeta… o te quita una.</p>`}`;
+    return;
+  }
+  const one=(id,fn)=>{ const x=$(id); if(x) x.onclick=()=>{ x.disabled=true; fn(); }; };
+  const goOn=`<button class="pill big go" id="bnext">Seguir con mi turno</button>`;
+  if(b.step==='intro'){
+    el.innerHTML=`${tag}<h2 class="grad">¡Te tocó!</h2><p class="hint">${b.n} canciones, ${b.t} s cada una. Elige cuál es. Si le atinas a todas: ganas una tarjeta o le quitas una a alguien.</p><button class="pill big go" id="bgo">¡Va!</button>`;
+    one('bgo',()=>send(0));
+  } else if(b.step==='q'||b.step==='fb'){
+    const fb=b.step==='fb';
+    el.innerHTML=`${tag}${dots}<div class="bbar"><i id="pbb"></i></div>
+      <p class="hint">${fb?(b.pick===b.right?'<b>¡Sí!</b>':`<b>No…</b> era ${esc(b.song?b.song.t:'')}`):b.go?`Canción ${b.i+1} de ${b.n}`:'Cargando la canción…'}</p>
+      <div class="bopts">${(b.opts||[]).map((o,k)=>`<button class="bopt ${fb?(k===b.right?'y':k===b.pick?'n':''):''}" data-k="${k}" ${fb?'disabled':''}>${esc(o.t)}<small>${esc(o.a)}</small></button>`).join('')}</div>`;
+    const bar=$('pbb');
+    if(fb||!b.go) bar.style.width=fb?'0%':'100%';
+    else { bar.style.width='100%'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ bar.style.transition=`width ${b.t}s linear`; bar.style.width='0%'; })); }
+    el.querySelectorAll('.bopt').forEach(x=>x.onclick=()=>{ el.querySelectorAll('.bopt').forEach(y=>y.disabled=true); x.classList.add('sel'); send(+x.dataset.k); });
+  } else if(b.step==='lose'){
+    el.innerHTML=`${tag}${dots}<h2>¡Casi!</h2><p class="hint">Era <b>${esc(b.song?b.song.t:'')}</b> — ${esc(b.song?b.song.a:'')}</p>${goOn}`;
+    one('bnext',()=>send(0));
+  } else if(b.step==='win'){
+    el.innerHTML=`${tag}${dots}<h2 class="grad">¡${b.n} de ${b.n}!</h2><p class="hint">Elige tu premio</p>
+      <div class="bprize"><button class="pill big go" data-t="me">+1 tarjeta para mí</button>${(b.rivals||[]).map(r=>`<button class="ghost" data-t="${esc(r.id)}">Quitarle 1 a ${esc(r.name)} (${r.n})</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{ el.querySelectorAll('[data-t]').forEach(y=>y.disabled=true); send(0,x.dataset.t); });
+  } else {
+    el.innerHTML=`${tag}<h2 class="grad">${esc(b.msg)}</h2>${goOn}`;
+    one('bnext',()=>send(0));
+  }
 }
 
 if(isJoin){ show('phone'); if(!API.online){ $('pbody').innerHTML='<h2>Conectando…</h2>'; } }
