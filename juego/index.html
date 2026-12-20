@@ -322,6 +322,7 @@ button.turntable:active .vinyl{transform:scale(.94)}
 .rname b{font:700 26px/1 Fredoka;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rcoins{display:inline-flex;align-items:center;gap:6px;font:700 24px Fredoka;color:var(--gold)}.rcoins .ic{width:26px;height:26px}
 .rbarw{display:flex;align-items:center;gap:10px}.rbarw .turnbar{height:10px}.rbarw b{font:800 14px Nunito;color:var(--soft);min-width:2.6em;text-align:right}
+.rbarw.wait{width:100%;max-width:340px}.rbarw.wait .turnbar{height:14px}.rbarw.wait b{font:800 24px Fredoka;color:#fff}
 .rbarw.late b{color:var(--pink)}.rbarw.late .turnbar i{background:linear-gradient(90deg,var(--pink),var(--red))}
 .rdeck{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 6px 0}
 .rdeck .turntable{width:118px}
@@ -351,6 +352,18 @@ button.turntable:active .vinyl{transform:scale(.94)}
 .rc .ptl{--cw:62px;padding-top:4px;padding-bottom:6px}
 .rc .ptl .slot{width:34px;margin:0 6px;border-radius:17px;font-size:22px}
 .rc .ptl .tcard .t{font-size:11px}.rc .ptl .tcard .a{font-size:10px}
+.vtl{display:flex;flex-direction:column;max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px;background:rgba(0,0,0,.18);padding:4px 10px;scrollbar-width:none}
+.vtl::-webkit-scrollbar{display:none}
+.vrow{display:flex;align-items:center;gap:14px;min-height:50px;padding:4px 6px}
+.vrow b{font:700 30px/1 Fredoka;min-width:2.6em;letter-spacing:.01em}
+.vrow span{display:flex;flex-direction:column;min-width:0}
+.vrow i{font-style:normal;font-weight:800;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow small{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vgap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin:2px 0;border:0;border-radius:14px;background:none;color:var(--soft);font:800 16px Nunito;cursor:pointer}
+.vgap::before{content:'';position:absolute;left:12px;right:12px;top:50%;border-top:2px dashed rgba(255,255,255,.28)}
+.vgap i{position:relative;font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a1f63;border:2px solid rgba(255,255,255,.4);color:#fff;font-size:18px}
+.vgap.sel{min-height:52px;background:color-mix(in srgb,var(--gold) 20%,transparent);border:2px solid var(--gold);color:var(--gold);font-size:18px}
+.vgap.sel::before{display:none}
 .rc .field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rc .field input{height:46px;font-size:17px;border-radius:15px}
 .rc .frow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px}
@@ -419,7 +432,7 @@ button.turntable:active .vinyl{transform:scale(.94)}
     <div class="mosaic lvls" id="lvls">
       <button class="tile" data-l="1" style="--c:#3cf08a" aria-pressed="true"><i class="chk">✓</i><span class="bolts"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg></span><b>Fácil</b><small>Para calentar: puros éxitos y tiempo de sobra</small><span class="chips"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd84a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#c9960f" stroke-width="2"/><path d="M12 8.6v6.8" stroke="#c9960f" stroke-width="2" stroke-linecap="round"/></svg>2</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg>1 min</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/></svg>30 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Gratis</i></span></button>
       <button class="tile" data-l="2" style="--c:#2fd8ff" aria-pressed="false"><i class="chk">✓</i><span class="bolts"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg></span><b>Medio</b><small>Se pone bueno: menos tiempo y canciones menos obvias</small><span class="chips"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd84a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#c9960f" stroke-width="2"/><path d="M12 8.6v6.8" stroke="#c9960f" stroke-width="2" stroke-linecap="round"/></svg>1</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg>45 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/></svg>20 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>1 gratis</i></span></button>
-      <button class="tile" data-l="3" style="--c:#ff4fc8" aria-pressed="false"><i class="chk">✓</i><span class="bolts"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg></span><b>Difícil</b><small>Para expertos: todo el mazo y el reloj encima</small><span class="chips"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd84a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#c9960f" stroke-width="2"/><path d="M12 8.6v6.8" stroke="#c9960f" stroke-width="2" stroke-linecap="round"/></svg>0</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg>30 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/></svg>15 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>1<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd84a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#c9960f" stroke-width="2"/><path d="M12 8.6v6.8" stroke="#c9960f" stroke-width="2" stroke-linecap="round"/></svg></i></span></button>
+      <button class="tile" data-l="3" style="--c:#ff4fc8" aria-pressed="false"><i class="chk">✓</i><span class="bolts"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z"/></svg></span><b>Difícil</b><small>Para expertos: nada de éxitos fáciles y el reloj encima</small><span class="chips"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd84a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#c9960f" stroke-width="2"/><path d="M12 8.6v6.8" stroke="#c9960f" stroke-width="2" stroke-linecap="round"/></svg>0</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg>30 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="currentColor"/></svg>15 s</i><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>1<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd84a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#c9960f" stroke-width="2"/><path d="M12 8.6v6.8" stroke="#c9960f" stroke-width="2" stroke-linecap="round"/></svg></i></span></button>
     </div>
     <div class="secrow"><h3 class="sect">Géneros</h3><div class="seg" id="segLang"><button data-v="all" aria-pressed="true">Todas</button><button data-v="en">Inglés</button><button data-v="es">Español</button></div></div>
     <div class="mosaic gens" id="gens"></div>
@@ -529,6 +542,26 @@ button.turntable:active .vinyl{transform:scale(.94)}
 /* ---------- utilidades ---------- */
 const IC={"coin": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#ffd84a\"/><circle cx=\"12\" cy=\"12\" r=\"6.6\" fill=\"none\" stroke=\"#c9960f\" stroke-width=\"2\"/><path d=\"M12 8.6v6.8\" stroke=\"#c9960f\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "card": "<svg class=\"ic icd\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"11.8\" fill=\"#15153a\"/><circle cx=\"12\" cy=\"12\" r=\"9.4\" fill=\"none\" stroke=\"#2e2e6e\" stroke-width=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"7\" fill=\"none\" stroke=\"#2e2e6e\" stroke-width=\"1\"/><path d=\"M7.6 12.3l3 3 5.8-6.1\" fill=\"none\" stroke=\"#3cf08a\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "bolt": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M13.5 2 4.5 13.5h6.5L10 22l9.5-12H13z\"/></svg>", "globe": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18\"/></svg>", "timer": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 13.5V10M9.5 2.5h5M18.5 6.5l1.5-1.5\"/></svg>", "phones": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4.5\" height=\"7\" rx=\"1.8\" fill=\"currentColor\"/><rect x=\"16.5\" y=\"14\" width=\"4.5\" height=\"7\" rx=\"1.8\" fill=\"currentColor\"/></svg>", "replay": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12a8 8 0 1 0 2.4-5.7\"/><path d=\"M4 4v4.5h4.5\"/></svg>", "skip": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M3 5.5v13l8.5-6.5zM12 5.5v13l8.5-6.5z\"/></svg>", "trophy": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 3h10v2h3.5v1.5A4.5 4.5 0 0 1 16.6 11 5 5 0 0 1 13 13.8V17h3v3.5H8V17h3v-3.2A5 5 0 0 1 7.4 11 4.5 4.5 0 0 1 3.5 6.5V5H7zm0 3.5H5.2A2.8 2.8 0 0 0 7 9.2zm10 0v2.7a2.8 2.8 0 0 0 1.8-2.7z\"/></svg>", "note": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20 3v12.2a3.3 3.3 0 1 1-2-3V7.4l-9 1.8v8a3.3 3.3 0 1 1-2-3V5.6z\"/></svg>", "target": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\"/></svg>"};
 const $ = id => document.getElementById(id);
+/* ---------- sonidos ---------- */
+const SFX=(()=>{
+  let ac=null;
+  const ctx=()=>{ try{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){ ac=null; } return ac; };
+  const tone=(f,at,dur,type='sine',vol=.16)=>{ const a=ctx(); if(!a) return;
+    const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+at;
+    o.type=type; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.03); };
+  return {
+    click:()=>tone(720,0,.06,'triangle',.1),
+    tick:()=>tone(880,0,.13,'square',.07),
+    ok:()=>{ tone(660,0,.12); tone(880,.1,.12); tone(1320,.2,.28); },
+    bad:()=>{ tone(240,0,.22,'sawtooth',.08); tone(170,.16,.34,'sawtooth',.08); },
+    win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.17)),
+    bonus:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.2,'square',.07))
+  };
+})();
+// clic en cualquier botón (también desbloquea el audio en el teléfono)
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('button,.tile,.slot,[role=button]'); if(b&&!b.disabled) SFX.click(); },true);
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT; function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2600); }
@@ -556,7 +589,7 @@ const decC = y => DEC[Math.floor(y/10)*10] || ['#f4f6ff','#10163a'];
 const LEVELS={
   1:{name:'Fácil',  levels:[1],     tokens:2, turn:60, clip:30, replay:'free'},
   2:{name:'Medio',  levels:[1,2],   tokens:1, turn:45, clip:20, replay:'once'},
-  3:{name:'Difícil',levels:[1,2,3], tokens:0, turn:30, clip:15, replay:'paid'}};
+  3:{name:'Difícil',levels:[2,3], tokens:0, turn:30, clip:15, replay:'paid'}};
 const cfg = { mode:'local', tie:'sd', level:1, levels:new Set([1]), lang:'all', goal:10, tokens:2, startAt:45, turn:60, clip:30, replay:'free' };
 function applyLevel(l){ const L=LEVELS[l]; Object.assign(cfg,{level:l,levels:new Set(L.levels),tokens:L.tokens,turn:L.turn,clip:L.clip,replay:L.replay}); }
 const fmtT=t=>t>=60?`${t/60} min`:`${t} s`;
@@ -681,7 +714,7 @@ function drawSong(){ if(!S.deck.length){ endGame(); return false; } S.song=S.dec
 
 function newTurn(){
   S.phase='guess'; S.slot=null; S.timeLeft=cfg.turn; S.timerOn=false; S.bonus=null; $('bonusBox').hidden=true;
-  S.turnNo=(S.turnNo||0)+1; S.key=S.gid+'-'+S.turnNo; S.ans=null; S.lastResult=null; S.adSkips=1; S.inAd=false;
+  S.turnNo=(S.turnNo||0)+1; S.key=S.gid+'-'+S.turnNo; S.ans=null; S.lastResult=null; S.adSkips=1; S.inAd=false; S.beepSec=null;
   if(!drawSong()) return;
   if(ytReady) yt.stopVideo();
   ['gArtist','gTitle','gYear'].forEach(i=>$(i).value='');
@@ -735,7 +768,9 @@ addEventListener('resize',fitTimeline);
 function reveal(timeout=false){
   if(S.phase!=='guess') return;
   document.activeElement && document.activeElement.blur();
-  S.phase='result'; if(ytReady) yt.pauseVideo(); paintTimers(); $('waitBox').hidden=true;
+  S.phase='result'; paintTimers(); $('waitBox').hidden=true;
+  // la canción sigue (o arranca) mientras se ve el resultado
+  if(ytReady&&S.song){ if(S.loaded!==S.song.id){ yt.loadVideoById({videoId:S.song.id,startSeconds:cfg.startAt}); S.loaded=S.song.id; } else if(!playing) yt.playVideo(); }
   const p=cur(), s=S.song, tl=p.timeline, slot=S.slot;
   let ok;
   if(slot===null) ok=false;
@@ -748,6 +783,7 @@ function reveal(timeout=false){
   if(!S.sd && !S.closing && tl.length>=cfg.goal){ S.closing=true; toast(`¡${p.name} llegó a ${cfg.goal}! Se termina la ronda`); }
   const nx=peekNext(), won=nx===null;
   S.lastResult={ok,tOk,aOk,yOk,earned,perfect,timeout,title:s.title,artist:s.artist,year:s.year,won};
+  perfect?SFX.win():ok?SFX.ok():SFX.bad();
   const ck=(c,t)=>`<span class="ck ${c?'y':'n'}">${c?'✓':'✗'} ${t}</span>`;
   $('guessBox').hidden=true;
   const rb=$('resultBox'); rb.hidden=false; rb.className='result '+(ok?'ok':'ko');
@@ -802,7 +838,8 @@ setInterval(()=>{
   // anuncio: suena pero el video aún no llega al 0:45 que pedimos
   S.inAd = !!(playing && ytReady && S.song && S.loaded===S.song.id && cfg.startAt>2 && yt.getCurrentTime()<cfg.startAt-1.5);
   if(playing && !S.inAd){ S.listened+=dt; if(S.listened>=S.limit&&ytReady) yt.pauseVideo(); }
-  if(S.timerOn&&cfg.turn&&!S.inAd){ S.timeLeft-=dt; if(S.timeLeft<=0){ S.timeLeft=0; paintTimers(); return timeUp(); } }
+  if(S.timerOn&&cfg.turn&&!S.inAd){ S.timeLeft-=dt; if(S.timeLeft<=0){ S.timeLeft=0; paintTimers(); return timeUp(); }
+    const sec=Math.ceil(S.timeLeft); if(sec<=5&&sec!==S.beepSec){ S.beepSec=sec; SFX.tick(); } }
   paintTimers();
 },200);
 
@@ -866,7 +903,7 @@ function startBonus(){
   const qs=[]; for(let i=0;i<BONUS_N;i++){ const s=S.deck.pop(); played.add(s.id); qs.push(s); } savePlayed();
   S.bonusCount=(S.bonusCount||0)+1; S.bonusTurn=S.turnNo+1; S.bonusPid=cur().id; S.phase='bonus';
   S.bonus={step:'intro',i:0,qs,opts:[],res:[],pick:null,left:BONUS_T,go:false,n:0};
-  bonusKey(); render(); $('bonusBox').hidden=false; paintBonus();
+  bonusKey(); render(); $('bonusBox').hidden=false; paintBonus(); SFX.bonus();
 }
 function bonusOpts(s){
   const used=new Set([norm(s.title)]), o=[{t:s.title,a:s.artist,ok:true}];
@@ -875,7 +912,7 @@ function bonusOpts(s){
 }
 function bonusQ(){
   const b=S.bonus, s=b.qs[b.i];
-  b.step='q'; b.opts=bonusOpts(s); b.left=BONUS_T; b.go=false; b.pick=null; bonusKey();
+  b.step='q'; b.opts=bonusOpts(s); b.left=BONUS_T; b.go=false; b.pick=null; b.beep=null; bonusKey();
   if(ytReady){ yt.loadVideoById({videoId:s.id,startSeconds:cfg.startAt}); S.loaded=s.id; }
   paintBonus();
 }
@@ -892,17 +929,18 @@ function bonusTick(dt){
   if(!b.go){ b.go=true; paintBonus(); }
   b.left-=dt;
   if(b.left<=0){ b.left=0; return bonusPick(null); }
+  const sec=Math.ceil(b.left); if(sec<=3&&sec!==b.beep){ b.beep=sec; SFX.tick(); }
   const bar=$('bnBar'); if(bar) bar.style.width=(b.left/BONUS_T*100)+'%';
 }
 function bonusPick(k){
   const b=S.bonus; if(!b||b.step!=='q') return;
-  if(ytReady) yt.pauseVideo();
   const ok=k!==null&&!!(b.opts[k]&&b.opts[k].ok);
   b.pick=k; b.ok=ok; b.res[b.i]=ok; b.step='fb'; bonusKey(); paintBonus();
+  ok?SFX.ok():SFX.bad();
   setTimeout(()=>{
     if(S.bonus!==b) return;
     if(!ok){ b.step='lose'; bonusKey(); paintBonus(); }
-    else if(++b.i>=BONUS_N){ b.step='win'; bonusKey(); paintBonus(); }
+    else if(++b.i>=BONUS_N){ b.step='win'; bonusKey(); paintBonus(); SFX.win(); }
     else bonusQ();
   },1700);
 }
@@ -973,7 +1011,7 @@ $('btnResume').onclick=()=>{ $('pausedBox').hidden=true; };
 $('btnQuit').onclick=()=>{ $('pausedBox').hidden=true; if(S.phase==='guess'&&ytReady) yt.stopVideo(); finishGame(); };
 
 function endGame(w){
-  if(ytReady) yt.stopVideo(); S.bonus=null; $('bonusBox').hidden=true;
+  S.bonus=null; SFX.win(); $('bonusBox').hidden=true;
   if(!w) w=[...S.players].sort((a,b)=>b.timeline.length-a.timeline.length||b.tokens-a.tokens)[0];
   $('winName').textContent=w.name;
   $('winFace').innerHTML=w.photo?face(w,150):'';
@@ -983,7 +1021,7 @@ function endGame(w){
   $('winTl').innerHTML=w.timeline.map(c=>cardHTML(c)).join('');
   show('winner');
 }
-$('btnAgain').onclick=()=>{ show('game'); updateInfo(); };
+$('btnAgain').onclick=()=>{ if(ytReady) yt.stopVideo(); show('game'); updateInfo(); };
 </script>
 <script>
 /* ================= MODO REMOTO (teléfonos por QR) ================= */
@@ -999,6 +1037,11 @@ const remotePlayers=()=>API.st.players||[];
 // se manda su valor y su velocidad (tr, cr) y el teléfono los avanza solo.
 // Solo se publica cuando cambia algo más, o cada 10 s mientras corren (para corregir).
 let lastSent='', lastSentAt=0;
+function upcoming(){   // ids de los que siguen, en orden (sin el del turno)
+  if(S.sd) return S.sd.queue.map(i=>S.players[i].id);
+  const out=[]; for(let k=1;k<S.players.length;k++){ const n=(S.turn+k)%S.players.length; if(S.closing&&n===S.firstTurn) break; out.push(S.players[n].id); }
+  return out;
+}
 function remoteSync(){
   if(cfg.mode!=='remote'||!API.online||isJoin||!S.players.length) return;
   let game;
@@ -1018,7 +1061,7 @@ function remoteSync(){
     const live=S.phase==='guess'&&$('play')&&!$('play').hidden&&$('pausedBox').hidden&&!S.inAd;
     game={phase:S.phase,key:S.key,pid:p.id,name:p.name,c:p.c,sd:!!S.sd,
       tl:p.timeline.map(c=>({year:c.year,title:c.title,artist:c.artist})),
-      next:(nx!==null&&nx>=0)?S.players[nx].id:null,
+      next:(nx!==null&&nx>=0)?S.players[nx].id:null, q:upcoming(),
       playing:!!playing, timer:!!cfg.turn,
       tr:!!(live&&S.timerOn&&cfg.turn),                                  // ¿corre el reloj?
       cr:live&&playing&&S.listened<lim?Math.round(1e4/lim)/1e4:0,        // aro del disco por segundo
@@ -1132,15 +1175,16 @@ function joinForm(el,me){
   };
 }
 
-function phoneTimeline(tl){
+function phoneTimeline(tl){   // línea vertical: años grandes y huecos a todo lo ancho
   let h='';
   for(let i=0;i<=tl.length;i++){
-    h+=`<button class="slot ${pSlot===i?'sel':''}" data-i="${i}">${pSlot===i?'?':'<i class="pl"></i>'}</button>`;
-    if(i<tl.length) h+=cardHTML(tl[i]);
+    const sel=pSlot===i;
+    h+=`<button class="vgap ${sel?'sel':''}" data-i="${i}" aria-label="${i===0?'Antes de '+(tl[0]?tl[0].year:''):i===tl.length?'Después de '+tl[i-1].year:'Entre '+tl[i-1].year+' y '+tl[i].year}">${sel?'🎵 Aquí va':'<i>＋</i>'}</button>`;
+    if(i<tl.length){ const c=tl[i], [c1]=decC(c.year); h+=`<div class="vrow"><b style="color:${c1}">${c.year}</b><span><i>${esc(c.title)}</i><small>${esc(c.artist)}</small></span></div>`; }
   }
   const el=$('ptl'); el.innerHTML=h;
-  el.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{ pSlot=+b.dataset.i; phoneTimeline(tl);
-    const s=el.querySelector('.slot.sel'); s&&s.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); });
+  el.querySelectorAll('.vgap').forEach(b=>b.onclick=()=>{ pSlot=+b.dataset.i; phoneTimeline(tl); $('perr').textContent='';
+    const s=el.querySelector('.vgap.sel'); s&&s.scrollIntoView({behavior:'smooth',block:'nearest'}); });
 }
 
 // El reloj y el aro avanzan aquí con la velocidad que manda la pantalla (tr, cr)
@@ -1149,10 +1193,11 @@ function phoneTick(){
   const c=pClock, bar=$('rbar'); if(!c||!bar) return;
   const dt=(performance.now()-c.t)/1000, g=c.g;
   const left=Math.max(0,(g.left||0)-(g.tr?dt:0)), clip=Math.min(1,(g.clip||0)+(g.cr||0)*dt), sec=Math.ceil(left);
+  const rr=$('rring');
   bar.parentElement.hidden=!g.timer;
   bar.style.width=(g.total?left/g.total*100:0)+'%'; $('rsec').textContent=g.timer?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'';
   bar.parentElement.classList.toggle('late',g.timer&&sec<=10);
-  $('rring').style.strokeDashoffset=(clip*100); document.querySelector('#rdisc .ring').classList.toggle('done',clip>=1);
+  if(rr){ rr.style.strokeDashoffset=(clip*100); document.querySelector('#rdisc .ring').classList.toggle('done',clip>=1); }
 }
 setInterval(phoneTick,250);
 function phoneLive(g){   // actualiza reloj, aro, play y fichas sin rehacer la pantalla
@@ -1163,6 +1208,7 @@ function phoneLive(g){   // actualiza reloj, aro, play y fichas sin rehacer la p
   const age=API.st.now&&API.st.gt?Math.max(0,Math.min(15000,API.st.now-API.st.gt)):0;
   if(!pClock||pClock.sig!==sig) pClock={g,sig,t:performance.now()-age}; else pClock.g=g;
   phoneTick();
+  if(!$('rplay')) return;   // teléfono de alguien que no juega: solo el reloj
   document.querySelector('#rdisc .vinyl').classList.toggle('spin',!!g.playing);
   $('rplay').textContent=g.playing?'❚❚ Pausa':'▶ Play';
   $('rrpb').innerHTML=g.cost?`${IC.replay}1${IC.coin}`:IC.replay;
@@ -1174,7 +1220,7 @@ function renderPhone(){
   const el=$('pbody'), st=API.st, g=st.game||{phase:'lobby'}, me=(st.players||[]).find(p=>p.id===myId);
   const mine=g.pid===myId, iAmNext=g.next===myId;
   const key=[!!me,editing,g.phase,g.key,mine,iAmNext,!!g.res,g.sd,sentKey===g.key,me&&me.name,me&&me.photo&&me.photo.length,g.bonus?g.bonus.step+(g.bonus.go?1:0):''].join('|');
-  if(key===pKey){ if(g.phase==='guess'&&mine) phoneLive(g); return; }
+  if(key===pKey){ if(g.phase==='guess'&&!g.bonus) phoneLive(g); return; }
   pKey=key;
   if(!me||editing) return joinForm(el,me);
   const top=`<div class="who" style="align-items:center">${face(me,96)}<div class="nm" style="font-size:28px">${esc(me.name)}</div></div>`;
@@ -1196,8 +1242,8 @@ function renderPhone(){
       <div class="rdeck">
         <div class="rbtns"><button class="pill go" id="rplay">▶ Play</button><button class="ghost" id="rskip">${IC.skip} Saltar · 1${IC.coin}</button></div>
       </div>
-      <h3 class="sect">¿Dónde va la canción?</h3>
-      <div class="timeline ptl" id="ptl"></div>
+      <h3 class="sect">¿Dónde va? Toca entre los años</h3>
+      <div class="vtl" id="ptl"></div>
       <div class="field"><label for="pt">Canción</label><input id="pt" ${UP} placeholder="Canción"></div>
       <div class="frow"><div class="field"><label for="pa">Artista</label><input id="pa" ${UP} placeholder="Artista"></div>
       <div class="field"><label for="py">Año</label><input id="py" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Año"></div></div>
@@ -1221,7 +1267,11 @@ function renderPhone(){
   } else if(g.phase==='result' && iAmNext){
     el.innerHTML=`${top}<h2 class="grad">¡Sigues tú!</h2><p class="hint">Cuando estés listo, empieza tu turno.</p>${startBtn}`;
   } else {
-    el.innerHTML=`${top}<p class="hint">Turno de</p>${pl?face(pl,72):''}<h2 style="color:${g.c||'#fff'}">${esc(g.name||'')}</h2>${g.sd?'<span class="sdtag">Muerte súbita</span>':''}<p class="hint">Mira la pantalla y prepárate para tu turno.</p>`;
+    const pos=(g.q||[]).indexOf(myId), live=g.phase==='guess';
+    const when=!live?'Mira la pantalla y prepárate para tu turno.':pos===0?'<b class="grad">¡Sigues tú!</b> Prepárate.':pos>0?`Faltan <b>${pos+1}</b> turnos para el tuyo.`:'Mira la pantalla.';
+    el.innerHTML=`${top}<p class="hint">Turno de</p>${pl?face(pl,72):''}<h2 style="color:${g.c||'#fff'}">${esc(g.name||'')}</h2>${g.sd?'<span class="sdtag">Muerte súbita</span>':''}
+      ${live&&g.timer?'<div class="rbarw wait"><div class="turnbar"><i id="rbar"></i></div><b id="rsec"></b></div>':''}<p class="hint">${when}</p>`;
+    if(live) phoneLive(g);
   }
   const b=$('pnext'); if(b) b.onclick=()=>{ b.disabled=true; cmd('next'); };
 }
